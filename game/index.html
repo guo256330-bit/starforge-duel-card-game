@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starforge Duel — a card game</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage" aria-label="Starforge Duel card game">
+  <div id="stars"></div>
+
+  <header id="enemy-bar" class="hero-bar enemy">
+    <div class="portrait enemy-portrait" id="enemy-hero" title="Nova Warden — click to attack">
+      <div class="portrait-glyph">★</div>
+      <div class="life-orb" id="enemy-life">30</div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">Nova Warden <span class="hero-tag">opponent</span></div>
+      <div class="hero-sub" id="enemy-sub">Deck 30 · Hand 4</div>
+      <div class="life-track"><div class="life-fill enemy-fill" id="enemy-life-fill"></div></div>
+    </div>
+    <div id="enemy-hand" class="enemy-hand" aria-label="Opponent hand"></div>
+    <div class="energy-box"><div class="energy-label">Energy</div><div class="energy-pips" id="enemy-energy"></div></div>
+  </header>
+
+  <section id="enemy-board" class="board enemy-board" aria-label="Opponent creatures"></section>
+
+  <div id="midline">
+    <div id="turn-badge">Turn 1</div>
+    <div id="log-line" role="status" aria-live="polite">Welcome to the Starforge.</div>
+    <button id="end-turn" type="button">End Turn ⏎</button>
+  </div>
+
+  <section id="player-board" class="board player-board" aria-label="Your creatures"></section>
+
+  <footer id="player-bar" class="hero-bar player">
+    <div class="portrait player-portrait">
+      <div class="portrait-glyph">◆</div>
+      <div class="life-orb" id="player-life">30</div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">You <span class="hero-tag">starforger</span></div>
+      <div class="hero-sub" id="player-sub">Deck 30 · Discard 0</div>
+      <div class="life-track"><div class="life-fill player-fill" id="player-life-fill"></div></div>
+    </div>
+    <div class="energy-box"><div class="energy-label">Energy</div><div class="energy-pips" id="player-energy"></div></div>
+    <div id="hint">Click a card to play it · click a glowing creature, then a target · keys 1–8 play, Space ends turn</div>
+  </footer>
+
+  <section id="player-hand" aria-label="Your hand"></section>
+
+  <div id="overlay" class="overlay">
+    <div class="overlay-card">
+      <div class="overlay-suits">▲ ● ◆ ★</div>
+      <h1 id="overlay-title">Starforge Duel</h1>
+      <p id="overlay-text">Forge a hand of Ember, Tide, Grove and Star. Summon creatures,
+      cast spells, break the Nova Warden's guard — and bring her 30 life to zero
+      before she does the same to you.</p>
+      <div class="rules-row">
+        <span><b>Energy</b> grows by 1 each turn</span>
+        <span><b>Guard</b> must be struck first</span>
+        <span><b>Rush</b> attacks at once</span>
+      </div>
+      <button id="overlay-btn" type="button">Begin the Duel</button>
+      <div class="overlay-foot">Mouse + keyboard · plays offline · a complete match in about five minutes</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
